@@ -1,101 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Fath10 Personal Website - Get to know me through my interests in gaming, music, and more." />
+  <meta name="theme-color" content="#1B3C53" />
   <title>Fath10 Personal Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="light">
+
+<body class="dark">
   <header>
     <div class="header-left">
       <a href="https://github.com/Fath10" target="_blank">
-        <img src="pp.png" alt="GitHub" class="icon-small" />
+        <img src="images/pp.png" alt="GitHub" class="profile-pic" />
       </a>
     </div>
-    <div class="header-middle">Get to know me</div>
+    <div class="header-middle"></div>
     <div class="header-right">
-      <img id="modeToggle" src="sun.png" alt="Toggle Mode" class="icon-small" />
+      <button id="modeToggle" class="mode-toggle" aria-label="Toggle dark mode">
+        <img id="modeIcon" src="images/sun.png" alt="Toggle Mode" />
+      </button>
     </div>
   </header>
 
-  <section id="selection">
+  <main class="hero-section">
     <div class="overlay"></div>
-    <h1>Welcome</h1>
-    <div class="buttons">
-      <a href="#game"><img src="gamepad.png" class="circle-btn" alt="Game" /></a>
-      <a href="#profile"><img src="person.png" class="circle-btn" alt="Profile" /></a>
-      <a href="#music"><img src="music.png" class="circle-btn" alt="Music" /></a>
+    <div class="hero-content">
+      <h1 class="hero-title">Welcome</h1>
+      <p class="hero-subtitle">Select what you want to know about me</p>
+      <div class="nav-icons">
+        <a href="game.html" class="nav-icon-btn" title="Game">
+          <img src="images/gamepad.png" alt="Game" />
+        </a>
+        <a href="profile.html" class="nav-icon-btn" title="Profile">
+          <img src="images/person.png" alt="Profile" />
+        </a>
+        <a href="music.html" class="nav-icon-btn" title="Music">
+          <img src="images/music.png" alt="Music" />
+        </a>
+      </div>
     </div>
-    <p>Select what you want to know</p>
-  </section>
-
-  <section id="game">
-    <h2>Game</h2>
-    <img src="gamepad.png" class="icon-large" alt="Game" />
-    <div class="description-box">
-    <p>My favorite game genres are JRPGs, fighting games, and MOBAs. I love the rich storytelling and character growth in JRPGs, the intense one-on-one action in fighting games, and the strategic teamwork required in MOBAs. Each genre gives a different kind of fun and keeps me excited to play more. My 3 current favorite games are : </p>
-    </div>
-    <div class="top-list">
-      <img src="starrail.png" alt="Honkai Star Rail" />
-      <img src="persona.png" alt="Persona 4" />
-      <img src="tekken.png" alt="Tekken" />
-    </div>
-    <a href="#selection" class="back-btn">Back</a>
-  </section>
-
-  <section id="profile">
-    <h2>Profile</h2>
-    <img src="person.png" class="icon-large" alt="Profile" />
-    <div class="description-box">
-    <p>Muhammad Akmal Al Fathan is an Informatics student at Institut Teknologi Kalimantan with a strong interest in web design and game development. Born in Balikpapan on June 10, he is passionate about creating digital experiences, both through engaging websites and interactive games. In his free time, he enjoys gaming and reading manga, which also inspire his creativity and ideas in developing games. He's also a fan of manchester united fc and evos esport.</p>
-    </div>
-    <div class="top-list">
-      <a href="https://www.manutd.com/" target="_blank">
-        <img src="manutd.png" class="circle-btn-small" alt="MU" />
-      </a>
-      <a href="https://www.evos.gg/" target="_blank">
-        <img src="evos.png" class="circle-btn-small" alt="EVOS" />
-      </a>
-    </div>
-    <a href="#selection" class="back-btn">Back</a>
-  </section>
-
-  <section id="music">
-    <h2>Music</h2>
-    <img src="music.png" class="icon-large" alt="Music" />
-    <div class="description-box">
-    <p>I enjoy rap, J-song, and Indonesian pop the most, but I casually listen to almost any trending song. My playlist is a mix of energetic beats, catchy melodies, and whatever sounds good at the moment, from rock music to upbeat dance tracks that match my mood and activities. My top 3 artist are :</p>
-    </div>
-    <div class="top-list">
-      <img src="fujiikaze.png" alt="Fujii Kaze" />
-      <img src="tyler.png" alt="Tyler, The Creator" />
-      <img src="moona.png" alt="Moona Hoshinova" />
-    </div>
-    <a href="#selection" class="back-btn">Back</a>
-  </section>
+  </main>
 
   <footer>
-    <div class="footer-left">Fath10 Personal Website</div>
+    <div class="footer-left">
+      <a href="minigames.html" class="minigames-link" title="Mini Games">
+        <span>�</span>
+      </a>
+    </div>
     <div class="footer-right">
-      <a href="https://www.instagram.com/imalfath/" target="_blank"><img src="instagram.png" alt="Instagram" /></a>
-      <a href="https://www.youtube.com/@fath3408" target="_blank"><img src="youtube.png" alt="YouTube" /></a>
-      <a href="https://facebook.com/akmal.fathan.967" target="_blank"><img src="facebook.png" alt="facebook" /></a>
+      <a href="https://www.instagram.com/imalfath/" target="_blank" class="social-link"><img src="images/instagram.png"
+          alt="Instagram" /></a>
+      <a href="https://www.youtube.com/@fath3408" target="_blank" class="social-link"><img src="images/youtube.png"
+          alt="YouTube" /></a>
+      <a href="https://facebook.com/akmal.fathan.967" target="_blank" class="social-link"><img src="images/facebook.png"
+          alt="facebook" /></a>
     </div>
   </footer>
 
   <script>
     const toggleBtn = document.getElementById('modeToggle');
+    const modeIcon = document.getElementById('modeIcon');
     const body = document.body;
+
+    const savedMode = localStorage.getItem('theme');
+    if (savedMode === 'light') {
+      body.classList.remove('dark');
+      body.classList.add('light');
+      modeIcon.src = 'images/sun.png';
+    } else {
+      modeIcon.src = 'images/moon.png';
+    }
 
     toggleBtn.addEventListener('click', () => {
       body.classList.toggle('dark');
+      body.classList.toggle('light');
       if (body.classList.contains('dark')) {
-        toggleBtn.src = 'moon.png';
+        modeIcon.src = 'images/moon.png';
+        localStorage.setItem('theme', 'dark');
       } else {
-        toggleBtn.src = 'sun.png';
+        modeIcon.src = 'images/sun.png';
+        localStorage.setItem('theme', 'light');
       }
+    });
+
+    // Page transition animation
+    const navButtons = document.querySelectorAll('.nav-icon-btn');
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const href = btn.getAttribute('href');
+        const imgSrc = btn.querySelector('img').src;
+        const rect = btn.getBoundingClientRect();
+
+        // Hide all other elements
+        document.querySelector('header').style.opacity = '0';
+        document.querySelector('footer').style.opacity = '0';
+        document.querySelector('.hero-content').style.opacity = '0';
+        document.querySelector('header').style.transition = 'opacity 0.3s ease';
+        document.querySelector('footer').style.transition = 'opacity 0.3s ease';
+        document.querySelector('.hero-content').style.transition = 'opacity 0.3s ease';
+
+        // Create transition overlay
+        const overlay = document.createElement('div');
+        overlay.className = 'page-transition-slide';
+
+        const circle = document.createElement('div');
+        circle.className = 'transition-icon-slide';
+
+        // Start position (where the button is)
+        circle.style.left = `${rect.left}px`;
+        circle.style.top = `${rect.top}px`;
+        circle.style.width = `${rect.width}px`;
+        circle.style.height = `${rect.height}px`;
+
+        const icon = document.createElement('img');
+        icon.src = imgSrc;
+        icon.style.width = '64px';
+        icon.style.height = '64px';
+
+        circle.appendChild(icon);
+        overlay.appendChild(circle);
+        document.body.appendChild(overlay);
+
+        // Target position (center of screen)
+        const targetLeft = window.innerWidth / 2 - 120;  // Center horizontally - half of 240px
+        const targetTop = window.innerHeight / 2 - 120;  // Center vertically - half of 240px
+
+        // Trigger animation after a frame
+        requestAnimationFrame(() => {
+          circle.style.transition = 'all 0.7s cubic-bezier(0.4, 0, 0.2, 1)';
+          circle.style.left = `${targetLeft}px`;
+          circle.style.top = `${targetTop}px`;
+          circle.style.width = '240px';
+          circle.style.height = '240px';
+
+          icon.style.transition = 'all 0.7s cubic-bezier(0.4, 0, 0.2, 1)';
+          icon.style.width = '120px';
+          icon.style.height = '120px';
+        });
+
+        // Navigate after animation
+        setTimeout(() => {
+          window.location.href = href;
+        }, 750);
+      });
     });
   </script>
 </body>
+
 </html>

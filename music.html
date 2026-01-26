@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Fath10's favorite music - Rap, J-song, and Indonesian pop" />
+    <meta name="theme-color" content="#1B3C53" />
+    <title>Music - Fath10</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="dark">
+    <header>
+        <div class="header-left">
+            <a href="https://github.com/Fath10" target="_blank">
+                <img src="images/pp.png" alt="GitHub" class="profile-pic" />
+            </a>
+        </div>
+        <div class="header-middle"></div>
+        <div class="header-right">
+            <button id="modeToggle" class="mode-toggle" aria-label="Toggle dark mode">
+                <img id="modeIcon" src="images/sun.png" alt="Toggle Mode" />
+            </button>
+        </div>
+    </header>
+
+    <main class="content-page music-page">
+        <div class="overlay"></div>
+        <div class="content-layout-modern">
+            <!-- Left: Icon -->
+            <div class="layout-icon">
+                <div class="page-icon-large">
+                    <img src="images/music.png" alt="Music" />
+                </div>
+            </div>
+
+            <!-- Right: Content -->
+            <div class="layout-content">
+                <h1 class="page-title">Music</h1>
+                <div class="description-box">
+                    <p>I enjoy rap, J-song, and Indonesian pop the most, but I casually listen to almost any trending
+                        song. My playlist is a mix of energetic beats, catchy melodies, and whatever sounds good at the
+                        moment, from rock music to upbeat dance tracks that match my mood and activities.</p>
+                </div>
+                <div class="favorites-section">
+                    <span class="favorites-label">Favorite Artists</span>
+                    <div class="grid-list-horizontal">
+                        <div class="grid-card">
+                            <img src="images/fujiikaze.png" alt="Fujii Kaze" />
+                            <span>Fujii Kaze</span>
+                        </div>
+                        <div class="grid-card">
+                            <img src="images/moona.png" alt="Moona" />
+                            <span>Moona</span>
+                        </div>
+                        <div class="grid-card">
+                            <img src="images/tyler.png" alt="Tyler, The Creator" />
+                            <span>Tyler</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fixed Back Button -->
+        <a href="index.html" class="back-btn-fixed">
+            <span class="back-arrow">←</span>
+        </a>
+    </main>
+
+    <footer>
+        <div class="footer-left">
+            <a href="minigames.html" class="minigames-link" title="Mini Games">
+                <span>�</span>
+            </a>
+        </div>
+        <div class="footer-right">
+            <a href="https://www.instagram.com/imalfath/" target="_blank" class="social-link"><img src="images/instagram.png"
+                    alt="Instagram" /></a>
+            <a href="https://www.youtube.com/@fath3408" target="_blank" class="social-link"><img src="images/youtube.png"
+                    alt="YouTube" /></a>
+            <a href="https://facebook.com/akmal.fathan.967" target="_blank" class="social-link"><img src="images/facebook.png"
+                    alt="facebook" /></a>
+        </div>
+    </footer>
+
+    <script>
+        const toggleBtn = document.getElementById('modeToggle');
+        const modeIcon = document.getElementById('modeIcon');
+        const body = document.body;
+
+        const savedMode = localStorage.getItem('theme');
+        if (savedMode === 'light') {
+            body.classList.remove('dark');
+            body.classList.add('light');
+            modeIcon.src = 'images/sun.png';
+        } else {
+            modeIcon.src = 'images/moon.png';
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            body.classList.toggle('light');
+            if (body.classList.contains('dark')) {
+                modeIcon.src = 'images/moon.png';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                modeIcon.src = 'images/sun.png';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+
+</html>

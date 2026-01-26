@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Mini Games - Spin Wheel, Rock Paper Scissors, and Quiz" />
+    <meta name="theme-color" content="#1B3C53" />
+    <title>Mini Games - Fath10</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="dark">
+    <header>
+        <div class="header-left">
+            <a href="https://github.com/Fath10" target="_blank">
+                <img src="images/pp.png" alt="GitHub" class="profile-pic" />
+            </a>
+        </div>
+        <div class="header-middle"></div>
+        <div class="header-right">
+            <button id="modeToggle" class="mode-toggle" aria-label="Toggle dark mode">
+                <img id="modeIcon" src="images/sun.png" alt="Toggle Mode" />
+            </button>
+        </div>
+    </header>
+
+    <main class="content-page minigames-page">
+        <div class="overlay"></div>
+        <div class="minigames-container">
+            <!-- Main Game Area -->
+            <div class="minigames-main">
+                <h1 class="page-title minigames-title">Mini Games</h1>
+                
+                <!-- Spin Wheel Game -->
+                <div class="game-panel active" id="spinwheel-panel">
+                    <div class="spinwheel-layout">
+                        <div class="spinwheel-game">
+                            <div class="wheel-wrapper">
+                                <div class="wheel-pointer">▼</div>
+                                <canvas id="wheelCanvas" width="240" height="240"></canvas>
+                            </div>
+                            <button class="spin-btn" id="spinBtn">SPIN!</button>
+                        </div>
+                        <div class="wheel-customize">
+                            <h3>Customize</h3>
+                            <div class="wheel-items" id="wheelItems">
+                                <div class="wheel-item-input">
+                                    <input type="text" value="Option 1" class="wheel-input" />
+                                    <button class="remove-item">×</button>
+                                </div>
+                                <div class="wheel-item-input">
+                                    <input type="text" value="Option 2" class="wheel-input" />
+                                    <button class="remove-item">×</button>
+                                </div>
+                                <div class="wheel-item-input">
+                                    <input type="text" value="Option 3" class="wheel-input" />
+                                    <button class="remove-item">×</button>
+                                </div>
+                                <div class="wheel-item-input">
+                                    <input type="text" value="Option 4" class="wheel-input" />
+                                    <button class="remove-item">×</button>
+                                </div>
+                            </div>
+                            <button class="add-item-btn" id="addItemBtn">+ Add</button>
+                            <button class="update-wheel-btn" id="updateWheelBtn">Update</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rock Paper Scissors Game -->
+                <div class="game-panel" id="rps-panel">
+                    <div class="rps-container">
+                        <div class="rps-score">
+                            <span>You: <strong id="playerScore">0</strong></span>
+                            <span>CPU: <strong id="cpuScore">0</strong></span>
+                        </div>
+                        <div class="rps-arena">
+                            <div class="rps-player">
+                                <div class="rps-choice" id="playerChoice">❓</div>
+                                <span>You</span>
+                            </div>
+                            <div class="rps-vs">VS</div>
+                            <div class="rps-player">
+                                <div class="rps-choice" id="cpuChoice">❓</div>
+                                <span>CPU</span>
+                            </div>
+                        </div>
+                        <div class="rps-result" id="rpsResult">Choose your move!</div>
+                        <div class="rps-buttons">
+                            <button class="rps-btn" data-choice="rock">✊</button>
+                            <button class="rps-btn" data-choice="paper">✋</button>
+                            <button class="rps-btn" data-choice="scissors">✌️</button>
+                        </div>
+                        <button class="reset-score-btn" id="resetScoreBtn">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Quiz Game -->
+                <div class="game-panel" id="quiz-panel">
+                    <div class="quiz-container">
+                        <div class="quiz-progress">
+                            <span id="quizProgress">Question 1/5</span>
+                            <span id="quizScore">Score: 0</span>
+                        </div>
+                        <div class="quiz-question" id="quizQuestion">
+                            Loading question...
+                        </div>
+                        <div class="quiz-options" id="quizOptions">
+                        </div>
+                        <div class="quiz-feedback" id="quizFeedback"></div>
+                        <button class="quiz-next-btn" id="nextQuestionBtn" style="display: none;">Next</button>
+                        <button class="quiz-restart-btn" id="restartQuizBtn" style="display: none;">Play Again</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Selection Tabs on the Right -->
+            <div class="game-tabs-sidebar">
+                <button class="game-tab active" data-game="spinwheel">🎡</button>
+                <button class="game-tab" data-game="rps">✊</button>
+                <button class="game-tab" data-game="quiz">❓</button>
+            </div>
+        </div>
+
+        <!-- Fixed Back Button -->
+        <a href="index.html" class="back-btn-fixed">
+            <span class="back-arrow">←</span>
+        </a>
+
+        <!-- Result Popup -->
+        <div class="result-popup-overlay" id="resultPopup">
+            <div class="result-popup">
+                <div class="result-popup-content" id="resultPopupContent">🎉 Result!</div>
+                <button class="result-popup-close" id="closePopup">OK</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-left">
+        </div>
+        <div class="footer-right">
+            <a href="https://www.instagram.com/imalfath/" target="_blank" class="social-link"><img src="images/instagram.png"
+                    alt="Instagram" /></a>
+            <a href="https://www.youtube.com/@fath3408" target="_blank" class="social-link"><img src="images/youtube.png"
+                    alt="YouTube" /></a>
+            <a href="https://facebook.com/akmal.fathan.967" target="_blank" class="social-link"><img src="images/facebook.png"
+                    alt="facebook" /></a>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const toggleBtn = document.getElementById('modeToggle');
+        const modeIcon = document.getElementById('modeIcon');
+        const body = document.body;
+
+        const savedMode = localStorage.getItem('theme');
+        if (savedMode === 'light') {
+            body.classList.remove('dark');
+            body.classList.add('light');
+            modeIcon.src = 'images/sun.png';
+        } else {
+            modeIcon.src = 'images/moon.png';
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            body.classList.toggle('light');
+            if (body.classList.contains('dark')) {
+                modeIcon.src = 'images/moon.png';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                modeIcon.src = 'images/sun.png';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Game Tabs
+        const gameTabs = document.querySelectorAll('.game-tab');
+        const gamePanels = document.querySelectorAll('.game-panel');
+
+        gameTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                gameTabs.forEach(t => t.classList.remove('active'));
+                gamePanels.forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(`${tab.dataset.game}-panel`).classList.add('active');
+            });
+        });
+
+        // ============ SPIN WHEEL ============
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        let wheelItems = ['Option 1', 'Option 2', 'Option 3', 'Option 4'];
+        let currentRotation = 0;
+        let isSpinning = false;
+
+        const colors = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
+
+        function drawWheel() {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = Math.min(centerX, centerY) - 10;
+            const sliceAngle = (2 * Math.PI) / wheelItems.length;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.rotate(currentRotation);
+
+            wheelItems.forEach((item, i) => {
+                const startAngle = i * sliceAngle;
+                const endAngle = startAngle + sliceAngle;
+
+                // Draw slice
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.arc(0, 0, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Draw text
+                ctx.save();
+                ctx.rotate(startAngle + sliceAngle / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 12px Inter';
+                ctx.fillText(item.length > 12 ? item.substring(0, 12) + '...' : item, radius - 15, 4);
+                ctx.restore();
+            });
+
+            ctx.restore();
+
+            // Draw center circle
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 15, 0, 2 * Math.PI);
+            ctx.fillStyle = '#fff';
+            ctx.fill();
+        }
+
+        function spinWheel() {
+            if (isSpinning || wheelItems.length < 2) return;
+            isSpinning = true;
+            document.getElementById('spinBtn').disabled = true;
+
+            const spins = 5 + Math.random() * 5;
+            const targetRotation = currentRotation + spins * 2 * Math.PI;
+            const duration = 4000;
+            const startTime = Date.now();
+            const startRotation = currentRotation;
+
+            function animate() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                currentRotation = startRotation + (targetRotation - startRotation) * easeOut;
+                drawWheel();
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isSpinning = false;
+                    document.getElementById('spinBtn').disabled = false;
+                    
+                    // Calculate winner
+                    const normalizedRotation = currentRotation % (2 * Math.PI);
+                    const sliceAngle = (2 * Math.PI) / wheelItems.length;
+                    const pointerAngle = (2 * Math.PI - normalizedRotation + Math.PI / 2) % (2 * Math.PI);
+                    const winnerIndex = Math.floor(pointerAngle / sliceAngle) % wheelItems.length;
+                    
+                    // Show result popup
+                    document.getElementById('resultPopupContent').textContent = `🎉 ${wheelItems[winnerIndex]}!`;
+                    document.getElementById('resultPopup').classList.add('show');
+                }
+            }
+            animate();
+        }
+
+        document.getElementById('spinBtn').addEventListener('click', spinWheel);
+
+        // Wheel customization
+        document.getElementById('addItemBtn').addEventListener('click', () => {
+            const container = document.getElementById('wheelItems');
+            const div = document.createElement('div');
+            div.className = 'wheel-item-input';
+            div.innerHTML = `
+                <input type="text" value="New Option" class="wheel-input" />
+                <button class="remove-item">×</button>
+            `;
+            container.appendChild(div);
+        });
+
+        document.getElementById('wheelItems').addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove-item')) {
+                const inputs = document.querySelectorAll('.wheel-item-input');
+                if (inputs.length > 2) {
+                    e.target.parentElement.remove();
+                }
+            }
+        });
+
+        document.getElementById('updateWheelBtn').addEventListener('click', () => {
+            const inputs = document.querySelectorAll('.wheel-input');
+            wheelItems = Array.from(inputs).map(input => input.value || 'Empty').filter(v => v.trim());
+            if (wheelItems.length < 2) wheelItems = ['Option 1', 'Option 2'];
+            drawWheel();
+        });
+
+        drawWheel();
+
+        // ============ ROCK PAPER SCISSORS ============
+        const choices = ['rock', 'paper', 'scissors'];
+        const emojis = { rock: '✊', paper: '✋', scissors: '✌️' };
+        let playerScoreVal = 0;
+        let cpuScoreVal = 0;
+
+        document.querySelectorAll('.rps-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const playerChoice = btn.dataset.choice;
+                const cpuChoice = choices[Math.floor(Math.random() * 3)];
+
+                document.getElementById('playerChoice').textContent = emojis[playerChoice];
+                document.getElementById('cpuChoice').textContent = emojis[cpuChoice];
+
+                let result;
+                if (playerChoice === cpuChoice) {
+                    result = "It's a Draw! 🤝";
+                } else if (
+                    (playerChoice === 'rock' && cpuChoice === 'scissors') ||
+                    (playerChoice === 'paper' && cpuChoice === 'rock') ||
+                    (playerChoice === 'scissors' && cpuChoice === 'paper')
+                ) {
+                    result = 'You Win! 🎉';
+                    playerScoreVal++;
+                } else {
+                    result = 'CPU Wins! 😢';
+                    cpuScoreVal++;
+                }
+
+                document.getElementById('rpsResult').textContent = result;
+                document.getElementById('playerScore').textContent = playerScoreVal;
+                document.getElementById('cpuScore').textContent = cpuScoreVal;
+            });
+        });
+
+        document.getElementById('resetScoreBtn').addEventListener('click', () => {
+            playerScoreVal = 0;
+            cpuScoreVal = 0;
+            document.getElementById('playerScore').textContent = '0';
+            document.getElementById('cpuScore').textContent = '0';
+            document.getElementById('playerChoice').textContent = '❓';
+            document.getElementById('cpuChoice').textContent = '❓';
+            document.getElementById('rpsResult').textContent = 'Choose your move!';
+        });
+
+        // ============ QUIZ GAME ============
+        const quizQuestions = [
+            {
+                question: "What are Fath10's favorite game genres?",
+                options: ["FPS and Racing", "JRPGs, Fighting, and MOBAs", "Puzzle and Strategy", "Sports and Simulation"],
+                answer: 1
+            },
+            {
+                question: "Which game is one of Fath10's favorites?",
+                options: ["Minecraft", "Fortnite", "Honkai Star Rail", "Call of Duty"],
+                answer: 2
+            },
+            {
+                question: "What music genres does Fath10 enjoy the most?",
+                options: ["Classical and Jazz", "Rap, J-song, and Indonesian pop", "Heavy Metal", "Country"],
+                answer: 1
+            },
+            {
+                question: "Which artist is one of Fath10's favorites?",
+                options: ["Taylor Swift", "Ed Sheeran", "Fujii Kaze", "Drake"],
+                answer: 2
+            },
+            {
+                question: "Where does Fath10 study?",
+                options: ["Universitas Indonesia", "Institut Teknologi Bandung", "Institut Teknologi Kalimantan", "Universitas Gadjah Mada"],
+                answer: 2
+            },
+            {
+                question: "What is Fath10's interest besides web design?",
+                options: ["Cooking", "Game Development", "Photography", "Dancing"],
+                answer: 1
+            },
+            {
+                question: "Where was Fath10 born?",
+                options: ["Jakarta", "Surabaya", "Balikpapan", "Bandung"],
+                answer: 2
+            },
+            {
+                question: "Which football team does Fath10 support?",
+                options: ["Liverpool", "Manchester United", "Chelsea", "Arsenal"],
+                answer: 1
+            },
+            {
+                question: "What does Fath10 enjoy doing in free time besides gaming?",
+                options: ["Cooking", "Reading manga", "Swimming", "Gardening"],
+                answer: 1
+            },
+            {
+                question: "Which fighting game is among Fath10's favorites?",
+                options: ["Street Fighter", "Mortal Kombat", "Tekken", "Super Smash Bros"],
+                answer: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let quizScoreVal = 0;
+        let shuffledQuestions = [];
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startQuiz() {
+            shuffledQuestions = shuffleArray(quizQuestions).slice(0, 5);
+            currentQuestion = 0;
+            quizScoreVal = 0;
+            document.getElementById('quizScore').textContent = 'Score: 0';
+            document.getElementById('restartQuizBtn').style.display = 'none';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = shuffledQuestions[currentQuestion];
+            document.getElementById('quizProgress').textContent = `Question ${currentQuestion + 1}/5`;
+            document.getElementById('quizQuestion').textContent = q.question;
+            document.getElementById('quizFeedback').textContent = '';
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuestionBtn').style.display = 'none';
+
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.textContent = opt;
+                btn.addEventListener('click', () => selectAnswer(i));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(index) {
+            const q = shuffledQuestions[currentQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.disabled = true);
+
+            if (index === q.answer) {
+                options[index].classList.add('correct');
+                document.getElementById('quizFeedback').textContent = '✅ Correct!';
+                document.getElementById('quizFeedback').classList.add('correct');
+                quizScoreVal++;
+                document.getElementById('quizScore').textContent = `Score: ${quizScoreVal}`;
+            } else {
+                options[index].classList.add('wrong');
+                options[q.answer].classList.add('correct');
+                document.getElementById('quizFeedback').textContent = '❌ Wrong!';
+                document.getElementById('quizFeedback').classList.add('wrong');
+            }
+
+            if (currentQuestion < 4) {
+                document.getElementById('nextQuestionBtn').style.display = 'block';
+            } else {
+                document.getElementById('quizFeedback').textContent += ` Final Score: ${quizScoreVal}/5`;
+                document.getElementById('restartQuizBtn').style.display = 'block';
+            }
+        }
+
+        document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+            currentQuestion++;
+            showQuestion();
+        });
+
+        document.getElementById('restartQuizBtn').addEventListener('click', startQuiz);
+
+        // Close popup
+        document.getElementById('closePopup').addEventListener('click', () => {
+            document.getElementById('resultPopup').classList.remove('show');
+        });
+        document.getElementById('resultPopup').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('resultPopup')) {
+                document.getElementById('resultPopup').classList.remove('show');
+            }
+        });
+
+        startQuiz();
+    </script>
+</body>
+
+</html>
